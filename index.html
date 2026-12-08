@@ -9,10 +9,11 @@
 :root{--bg:#faf8f4;--card:#fff;--ink:#393832;--muted:#858176;--line:#e9e4da;--accent:#927eae;--soft:#f0ebf6;--green:#8ca88e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.55}
 main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted)}h1{font-size:25px;margin:3px 0 0}h2{font-size:19px;margin:0 0 8px}.emoji{font-size:34px}
+.birthrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.birthrow input{font:inherit;padding:10px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);flex:1;min-width:170px}.birthstatus{margin-top:8px;font-size:13px;color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 3px 14px #51442b08}.hero{background:#f0ebf6}.muted{color:var(--muted);font-size:13px}.stats{display:flex;justify-content:space-between;align-items:end;gap:12px}.big{font-size:42px;font-weight:750;line-height:1.1}.bar{height:8px;background:#e8e2ed;border-radius:10px;overflow:hidden;margin-top:13px}.bar span{display:block;height:100%;background:var(--green);width:0}
 select,button,textarea{font:inherit}select{padding:10px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);min-width:0}button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:9px 12px}button.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:650}.controls{display:flex;gap:8px;align-items:center}.controls select{flex:1}
 .monthnav{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.weekday{text-align:center;font-size:11px;color:var(--muted);padding:3px}.date{min-height:54px;padding:5px 2px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.date .sub{font-size:10px;color:var(--muted)}.date.selected{background:var(--soft);border:2px solid var(--accent);font-weight:700}.date.haslog:after{content:"✓";font-size:10px;color:#638969}.date:disabled{opacity:.25;cursor:default}
-#detail[hidden],#home[hidden]{display:none}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}.item:last-child{border-bottom:0}.item input{width:19px;height:19px;accent-color:var(--accent);margin-top:3px;flex-shrink:0}.item.done .copy{text-decoration:line-through;color:var(--muted)}.tag{display:inline-block;font-size:11px;background:#f3f0ea;color:#766d60;border-radius:5px;padding:2px 7px;margin-bottom:4px}.copy{font-size:14px}.copy strong{display:block;margin-bottom:3px}.game{padding:8px 0 12px;border-bottom:1px solid var(--line)}.game:last-child{border:0}.game p{font-size:13px;color:var(--muted);margin:3px 0 0}.game .item{border:0;padding:8px 0 0}
+#detail[hidden],#home[hidden]{display:none}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}.item:last-child{border-bottom:0}.item input{width:19px;height:19px;accent-color:var(--accent);margin-top:3px;flex-shrink:0}.item.done .copy{text-decoration:line-through;color:var(--muted)}.tag{display:inline-block;font-size:11px;background:#f3f0ea;color:#766d60;border-radius:5px;padding:2px 7px;margin-bottom:4px}.copy{font-size:14px}.copy strong{display:block;margin-bottom:3px}.game{padding:10px 0 12px;border-bottom:1px solid var(--line)}.game:last-child{border:0}.game p{font-size:13px;color:var(--muted);margin:5px 0 0}.gamehead{display:flex;align-items:center;justify-content:space-between;gap:10px}.gametitle{font-size:15px;font-weight:700;min-width:0}.gamedone{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;color:var(--muted);cursor:pointer;flex-shrink:0}.gamedone input{width:17px;height:17px;margin:0;accent-color:var(--accent)}.gamenum{color:var(--accent);margin-right:5px}
 textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;resize:vertical;background:#fff;color:var(--ink)}.note{font-size:12px;color:var(--muted);line-height:1.65}.historychips{display:flex;flex-wrap:wrap;gap:7px}.chip{font-size:12px}.notice{background:#f7f3e9;border-radius:12px;padding:12px;font-size:13px;color:#71664e}
 @media(max-width:420px){main{padding:16px 12px 36px}h1{font-size:21px}.card{padding:14px}.date{min-height:49px}}
 </style>
@@ -21,13 +22,14 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px
 <main>
 <header class="top"><div><div class="eyebrow">BABY GROWTH JOURNAL</div><h1>하루하루 쑥쑥 자라는 우리 아기 🌱</h1></div><div class="emoji">👶</div></header>
 <section id="home">
- <div class="card hero"><div class="muted">선택한 생후 일수</div><div class="stats"><div><span class="big" id="heroDay">113</span>일<div class="muted" id="heroPhase">생후 4개월 무렵</div></div><div style="text-align:right"><div class="muted">200일까지</div><strong id="leftDays" style="font-size:24px">87일</strong></div></div><div class="bar"><span id="overall"></span></div><div class="muted" style="margin-top:7px">생후 113일부터 200일까지의 발달·놀이 기록</div></div>
+ <div class="card"><h2>🎂 아기 출생일 설정</h2><p class="muted">처음 한 번 태어난 날짜를 입력하고 저장해 주세요. 태어난 날을 생후 1일로 계산합니다.</p><div class="birthrow"><input type="date" id="birthDate" aria-label="아기 출생일"><button class="primary" id="saveBirth">출생일 저장</button></div><div class="birthstatus" id="birthStatus">출생일을 저장하면 오늘 기준 생후 일수가 자동으로 표시됩니다.</div></div>
+ <div class="card hero"><div class="muted">오늘 기준 생후 일수</div><div class="stats"><div><span class="big" id="todayAge">-</span>일<div class="muted" id="todayDateLabel">출생일을 먼저 저장해 주세요</div></div><div style="text-align:right"><div class="muted">오늘 날짜</div><strong id="todayDate" style="font-size:18px">-</strong></div></div></div>
  <div class="card"><h2>📅 생후 날짜 선택</h2><div class="controls"><select id="daySelect" aria-label="생후 일수 선택"></select><button class="primary" id="openSelected">날짜 보기</button></div><div class="monthnav"><button id="prevMonth">← 이전</button><strong id="monthTitle"></strong><button id="nextMonth">다음 →</button></div><div class="calendar" id="calendar"></div><p class="muted">달력의 날짜를 누르면 해당 생후 일수의 발달·놀이와 과거 체크 기록을 볼 수 있어요. ✓는 놀이 5개 이상 완료 표시입니다.</p></div>
  <div class="card"><h2>💛 오늘의 육아 팁</h2><p class="muted">아기의 발달은 하루 단위로 달라지지 않아요. 매일의 활동은 연습이자 즐거운 교감이에요. 아기가 편안하고 깨어 있을 때 짧게 나누어 놀아주세요.</p></div>
 </section>
 <section id="detail" hidden>
  <div class="controls" style="justify-content:space-between;margin:12px 0"><button id="back">← 성장 달력</button><div class="controls"><button id="prevDay">이전 날</button><button id="nextDay">다음 날 →</button></div></div>
- <div class="card hero"><div class="muted" id="phaseName"></div><div><span class="big" id="detailDay">113</span>일째</div><div class="muted" id="phaseDesc"></div><div class="bar"><span id="dayProgress"></span></div><div class="muted" id="progressText" style="margin-top:7px"></div></div>
+ <div class="card hero"><div class="muted" id="phaseName"></div><div><span class="big" id="detailDay">100</span>일째</div><div class="muted" id="phaseDesc"></div><div class="muted" id="detailCalendarDate" style="margin-top:5px"></div><div class="bar"><span id="dayProgress"></span></div><div class="muted" id="progressText" style="margin-top:7px"></div></div>
  <div class="card"><h2>🔍 발달과정 체크사항</h2><p class="muted">관찰한 항목을 체크하세요. 아직 나타나지 않아도 괜찮으며, 매일 모두 보여야 하는 것은 아닙니다.</p><div id="devList"></div></div>
  <div class="card"><div class="sectionhead"><h2>🎈 오늘의 추천 놀이</h2><span class="muted" id="gameCount">8가지</span></div><p class="muted">집에 있는 안전한 생활용품과 엄마의 목소리·표정으로 할 수 있는 놀이예요. 하루에 모두 할 필요는 없어요.</p><div id="gameList"></div></div>
  <div class="card"><h2>📝 오늘의 관찰 메모</h2><textarea id="memo" rows="3" placeholder="오늘 새롭게 발견한 모습이나 아기의 반응을 적어주세요."></textarea><p class="note">체크와 메모는 이 기기를 사용하는 브라우저에 자동 저장됩니다.</p></div>
@@ -39,7 +41,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px
 </main>
 <script>
 (()=>{
-const MIN=113,MAX=200,KEY='babyGrowthJournal_113_200_v1';
+const MIN=100,MAX=200,KEY='babyGrowthJournal_113_200_v1',BIRTH_KEY='babyGrowthJournal_birthDate_v1';
 const phases=[
 {end:119,name:'생후 4개월 무렵 · 감각과 상호작용',desc:'엄마의 얼굴과 목소리를 알아가고 손과 몸을 활발하게 탐색해요.',dev:['안아주면 머리를 비교적 안정적으로 유지하려고 해요.','엄마의 목소리를 듣고 소리가 나는 쪽으로 고개를 돌리기도 해요.','아~ 우~ 같은 모음 소리를 내거나 엄마의 소리에 반응해요.','손을 바라보거나 입으로 가져가며 탐색해요.','엎드렸을 때 팔꿈치와 아래팔로 상체를 지탱하려고 해요.']},
 {end:133,name:'생후 4개월 후반 · 손과 눈의 협응',desc:'눈으로 보고 손을 움직여 주변을 탐색하는 경험이 늘어납니다.',dev:['움직이는 사람이나 물건을 눈으로 따라가요.','손을 뻗어 주변 물건에 닿으려고 해요.','손에 쥐여준 안전한 물건을 잠시 잡고 있을 수 있어요.','엄마의 웃음이나 말에 웃음과 소리로 반응해요.','엎드린 자세에서 머리와 가슴을 조금 더 들어 올리려고 해요.']},
@@ -82,9 +84,14 @@ const games=[
 ['🦶 발끝 인사하기','신체·사회','아기가 편안하게 누워 있을 때 발끝 가까이에 엄마 손을 보여주고 아기가 움직이면 말로 반응해 주세요. 발을 잡아당기지 마세요.','2분']
 ];
 let data={};try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){data={}}
-let current=113,monthStart=113;
+let current=100,monthStart=100,birthDate=localStorage.getItem(BIRTH_KEY)||'';
 const $=id=>document.getElementById(id);
 const phaseFor=d=>phases.find(p=>d<=p.end);
+const parseDate=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtDate=d=>`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+const ageOn=(birth,when=new Date())=>{const a=new Date(birth.getFullYear(),birth.getMonth(),birth.getDate());const b=new Date(when.getFullYear(),when.getMonth(),when.getDate());return Math.floor((b-a)/86400000)+1};
+const dateForAge=n=>{const b=parseDate(birthDate);if(!b)return null;const d=new Date(b);d.setDate(d.getDate()+n-1);return d};
+function refreshBirthInfo(){const now=new Date();$('todayDate').textContent=fmtDate(now);if(!birthDate){$('todayAge').textContent='-';$('todayDateLabel').textContent='출생일을 먼저 저장해 주세요';$('birthStatus').textContent='출생일을 저장하면 오늘 기준 생후 일수가 자동으로 표시됩니다.';return}const b=parseDate(birthDate),age=ageOn(b,now);if(age<1){$('todayAge').textContent='-';$('todayDateLabel').textContent='출생일이 오늘 이후로 설정되어 있어요';$('birthStatus').textContent='출생일을 다시 확인해 주세요.';return}$('todayAge').textContent=age;$('todayDateLabel').textContent=`${fmtDate(b)} 출생 · 태어난 날을 1일로 계산`;$('birthStatus').textContent=`출생일 ${fmtDate(b)} 저장됨 · 오늘은 생후 ${age}일째입니다.`;if(age>=MIN&&age<=MAX&&$('detail').hidden){current=age;monthStart=MIN+Math.floor((current-MIN)/28)*28;renderHome()}}
 const record=d=>data[d]||(data[d]={dev:{},play:{},memo:''});
 const gamesFor=d=>{let start=(d-MIN)*5;let arr=[];for(let i=0;i<8;i++)arr.push(games[(start+i*3+(Math.floor((d-MIN)/7)))%games.length]);return arr};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('브라우저 저장 공간을 사용할 수 없어 기록을 저장하지 못했어요.')}};
@@ -97,7 +104,7 @@ function renderCalendar(){
 }
 function home(){ $('home').hidden=false;$('detail').hidden=true;renderHome();window.scrollTo({top:0,behavior:'smooth'})}
 function renderHome(){
- $('daySelect').value=current;$('heroDay').textContent=current;$('leftDays').textContent=(MAX-current)+'일';$('overall').style.width=((current-MIN)/(MAX-MIN)*100)+'%';$('heroPhase').textContent=phaseFor(current).name;
+ $('daySelect').value=current;
  renderCalendar();
 }
 function makeCheck(text,category,checked,onchange){let row=document.createElement('label');row.className='item'+(checked?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=checked;cb.addEventListener('change',()=>{row.classList.toggle('done',cb.checked);onchange(cb.checked)});let c=document.createElement('div');c.className='copy';let tag=document.createElement('span');tag.className='tag';tag.textContent=category;c.append(tag);let t=document.createElement('div');t.textContent=text;c.append(t);row.append(cb,c);return row}
@@ -107,19 +114,20 @@ function progress(){
 }
 function renderDetail(){
  let p=phaseFor(current),r=record(current),gs=gamesFor(current);
- $('detailDay').textContent=current;$('phaseName').textContent=p.name;$('phaseDesc').textContent=p.desc;
+ $('detailDay').textContent=current;$('phaseName').textContent=p.name;$('phaseDesc').textContent=p.desc;const actualDate=dateForAge(current);$('detailCalendarDate').textContent=actualDate?`해당 날짜: ${fmtDate(actualDate)}`:'';
  let dl=$('devList');dl.innerHTML='';p.dev.forEach((v,i)=>dl.append(makeCheck(v,'발달 관찰',!!r.dev[i],val=>{r.dev[i]=val;save();progress()})));
- let gl=$('gameList');gl.innerHTML='';gs.forEach((g,i)=>{let box=document.createElement('div');box.className='game';let title=document.createElement('strong');title.textContent=g[0];let meta=document.createElement('span');meta.className='tag';meta.textContent=g[1]+' · '+g[3];let desc=document.createElement('p');desc.textContent=g[2];box.append(title,document.createElement('br'),meta,desc,makeCheck('오늘 해봤어요!','놀이 완료',!!r.play[i],val=>{r.play[i]=val;save();progress()}));gl.append(box)});
+ let gl=$('gameList');gl.innerHTML='';gs.forEach((g,i)=>{let box=document.createElement('div');box.className='game';let head=document.createElement('div');head.className='gamehead';let title=document.createElement('strong');title.className='gametitle';let num=document.createElement('span');num.className='gamenum';num.textContent=(i+1)+'.';title.append(num,document.createTextNode(g[0]));let doneLabel=document.createElement('label');doneLabel.className='gamedone';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!r.play[i];let doneText=document.createElement('span');doneText.textContent='놀이완료';cb.addEventListener('change',()=>{r.play[i]=cb.checked;save();progress();});doneLabel.append(cb,doneText);head.append(title,doneLabel);let meta=document.createElement('span');meta.className='tag';meta.textContent=g[1]+' · '+g[3];let desc=document.createElement('p');desc.textContent=g[2];box.append(head,meta,desc);gl.append(box)});
  $('gameCount').textContent=gs.length+'가지';$('memo').value=r.memo;$('memo').oninput=()=>{r.memo=$('memo').value;save()};$('prevDay').disabled=current===MIN;$('nextDay').disabled=current===MAX;progress();
 }
 function openDay(d){if(d<MIN||d>MAX)return;current=d;monthStart=MIN+Math.floor((d-MIN)/28)*28;$('home').hidden=true;$('detail').hidden=false;renderDetail();window.scrollTo({top:0,behavior:'smooth'})}
+$('birthDate').value=birthDate;$('saveBirth').onclick=()=>{const v=$('birthDate').value;if(!v){alert('아기 출생일을 선택해 주세요.');return}const b=parseDate(v);if(b>new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())){alert('출생일은 오늘 또는 이전 날짜로 입력해 주세요.');return}birthDate=v;localStorage.setItem(BIRTH_KEY,birthDate);refreshBirthInfo();if(ageOn(b)>=MIN&&ageOn(b)<=MAX){current=ageOn(b);monthStart=MIN+Math.floor((current-MIN)/28)*28}renderHome()};
 for(let d=MIN;d<=MAX;d++){let o=document.createElement('option');o.value=d;o.textContent=`생후 ${d}일`;$('daySelect').append(o)}
 $('openSelected').onclick=()=>openDay(+$('daySelect').value);
 $('prevMonth').onclick=()=>{monthStart=Math.max(MIN,monthStart-28);renderCalendar()};
 $('nextMonth').onclick=()=>{monthStart=Math.min(MIN+Math.floor((MAX-MIN)/28)*28,monthStart+28);renderCalendar()};
 $('back').onclick=home;$('backBottom').onclick=home;
 $('prevDay').onclick=()=>openDay(current-1);$('nextDay').onclick=()=>openDay(current+1);
-renderHome();
+renderHome();refreshBirthInfo();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBirthInfo()});setInterval(()=>{const now=new Date();if(now.getHours()===0&&now.getMinutes()===0)refreshBirthInfo()},60000);
 })();
 </script>
 </body></html>
