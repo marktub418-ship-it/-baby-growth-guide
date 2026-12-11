@@ -16,6 +16,21 @@ select,button,textarea{font:inherit}select{padding:10px;border:1px solid var(--l
 #detail[hidden],#home[hidden]{display:none}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}.item:last-child{border-bottom:0}.item input{width:19px;height:19px;accent-color:var(--accent);margin-top:3px;flex-shrink:0}.item.done .copy{text-decoration:line-through;color:var(--muted)}.tag{display:inline-block;font-size:11px;background:#f3f0ea;color:#766d60;border-radius:5px;padding:2px 7px;margin-bottom:4px}.copy{font-size:14px}.copy strong{display:block;margin-bottom:3px}.game{padding:10px 0 12px;border-bottom:1px solid var(--line)}.game:last-child{border:0}.game p{font-size:13px;color:var(--muted);margin:5px 0 0}.gamehead{display:flex;align-items:center;justify-content:space-between;gap:10px}.gametitle{font-size:15px;font-weight:700;min-width:0}.gamedone{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;color:var(--muted);cursor:pointer;flex-shrink:0}.gamedone input{width:17px;height:17px;margin:0;accent-color:var(--accent)}.gamenum{color:var(--accent);margin-right:5px}
 textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;resize:vertical;background:#fff;color:var(--ink)}.note{font-size:12px;color:var(--muted);line-height:1.65}.historychips{display:flex;flex-wrap:wrap;gap:7px}.chip{font-size:12px}.notice{background:#f7f3e9;border-radius:12px;padding:12px;font-size:13px;color:#71664e}
 @media(max-width:420px){main{padding:16px 12px 36px}h1{font-size:21px}.card{padding:14px}.date{min-height:49px}}
+
+/* Responsive growth calendar: keep all seven columns inside the card. */
+.calendar{width:100%;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr))}
+.calendar>*{min-width:0;max-width:100%}
+.calendar .date{width:100%;min-width:0}
+.calendar .date .sub{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25}
+@media(max-width:480px){
+ .calendar{gap:3px}
+ .calendar .weekday{padding:3px 0}
+ .calendar .date{padding:4px 1px;min-height:54px;font-size:12px;border-radius:8px}
+ .calendar .date .sub{font-size:10px}
+ .monthnav{gap:4px}
+ .monthnav button{padding:7px 8px;font-size:12px}
+ .monthnav strong{font-size:14px;text-align:center}
+}
 </style>
 </head>
 <body>
